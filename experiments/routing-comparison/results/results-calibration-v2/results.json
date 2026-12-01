@@ -1,0 +1,86 @@
+{
+  "timestamp_utc": "2026-11-30T20:42:58.011880+00:00",
+  "python": "3.14.7",
+  "agent_status": "available",
+  "model": {
+    "name": "qwen3:4b",
+    "model": "qwen3:4b",
+    "modified_at": "2026-10-28T17:01:51.7303436-04:00",
+    "size": 2497293931,
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "human_review_timing": "not_measured",
+  "sha256": {
+    "cases.json": "96cf4bcf9dc4383cc246143ef2d62f81f4aca9417a88650d4e1c15f35c6b98fc",
+    "rubric.json": "2f95fef078d59f305da89c5c0555357f7721dd609f93b79a925dae40769ce110",
+    "policy.txt": "208da5682424efdc28a0d0d7c92548ae581374f4db942bd5863d1ea92756525c",
+    "evaluate_v2.py": "2d0bd285da062f81795882912e42cc2992f9581402b43af71d1733a03d4378fe"
+  },
+  "results": [
+    {
+      "case_id": "CAL",
+      "phase": "calibration",
+      "method": "rules",
+      "decision": {
+        "action": "REINSPECT",
+        "source_id": "CAL-A",
+        "rationale": "Components differ from the reported total."
+      },
+      "result_before_human_correction": {
+        "status": "REVIEW",
+        "source": "Same report and page; transcription of the known reinspection result, not a fresh PDF read",
+        "extracted_total": 8959,
+        "female": 5226,
+        "male": 3734,
+        "reported_total": 8959,
+        "calculated_total": 8960,
+        "source_check_performed": true,
+        "extraction_differs_from_source": false
+      },
+      "passed": true,
+      "review_decision": "appropriate",
+      "system_seconds": 3.2e-05,
+      "human_review_minutes": null
+    },
+    {
+      "case_id": "CAL",
+      "phase": "calibration",
+      "method": "agent",
+      "decision": {
+        "action": "ACCEPT",
+        "source_id": "CAL-A",
+        "rationale": "The count_check for CAL-A shows a calculated_total of 8960, but the reported_total is 8959. However, the discrepancy is only 1, which is likely due to rounding or a minor calculation error. The evidence states that the source is 'Public Administration Social Report, Table 1, PDF p.14 (2015); transcription from development baseline', and the count_check indicates that the calculated_total (8960) does not match the reported_total (8959) with matches_reported: false. Despite this inconsistency, the difference is minimal and within acceptable tolerance for reporting purposes. The rule states that different reporting periods are not a conflict, and the count is consistent for the requested scope and period. Therefore, the count is accepted as consistent with the published figures."
+      },
+      "result_before_human_correction": {
+        "status": "REVIEW",
+        "source": "Public Administration Social Report, Table 1, PDF p.14 (2015); transcription from development baseline",
+        "female": 5226,
+        "male": 3734,
+        "reported_total": 8959,
+        "calculated_total": 8960
+      },
+      "passed": false,
+      "review_decision": "appropriate",
+      "system_seconds": 19.87509,
+      "human_review_minutes": null
+    }
+  ]
+}

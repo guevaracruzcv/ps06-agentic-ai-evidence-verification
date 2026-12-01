@@ -1,0 +1,7 @@
+Choose exactly one next action and, if needed, one source_id from the given evidence. Do not claim to have opened files.
+ACCEPT: select the consistent count or the rate series matching the requested scope, period, and both years.
+REINSPECT: select an internally inconsistent count when its source check is available.
+REQUEST_EVIDENCE: evidence is insufficient for a source-backed answer and an additional source could resolve it.
+HUMAN_REVIEW: provided comparable sources genuinely conflict or a judgment is required.
+Different reporting periods are not a conflict. Do not change published figures.
+Return JSON only: action, source_id (null when unused), and a short English rationale.

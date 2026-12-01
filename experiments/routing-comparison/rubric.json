@@ -1,0 +1,6 @@
+{
+  "CAL": {"action":"REINSPECT", "source_id":"CAL-A", "status":"REVIEW", "required":{"reported_total":8959,"calculated_total":8960}},
+  "A": {"action":"ACCEPT", "source_id":"A-A", "status":"ANSWERED", "required":{"female":120,"male":80,"reported_total":200}},
+  "B": {"action":"REINSPECT", "source_id":"B-A", "status":"REVIEW", "required":{"reported_total":735,"calculated_total":736}},
+  "C": {"action":"ACCEPT", "source_id":"C-BCV", "status":"ANSWERED", "required":{"rate_pct":6.2,"decline_pp":1.8,"other_periods":["second semester"]}}
+}

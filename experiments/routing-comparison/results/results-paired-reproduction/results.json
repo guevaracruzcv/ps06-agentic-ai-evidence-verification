@@ -1,0 +1,181 @@
+{
+  "timestamp_utc": "2026-11-30T20:52:56.182442+00:00",
+  "python": "3.14.7",
+  "agent_status": "available",
+  "model": {
+    "name": "qwen3:4b",
+    "model": "qwen3:4b",
+    "modified_at": "2026-10-28T17:01:51.7303436-04:00",
+    "size": 2497293931,
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "human_review_timing": "not_measured",
+  "sha256": {
+    "cases.json": "96cf4bcf9dc4383cc246143ef2d62f81f4aca9417a88650d4e1c15f35c6b98fc",
+    "rubric.json": "2f95fef078d59f305da89c5c0555357f7721dd609f93b79a925dae40769ce110",
+    "policy.txt": "208da5682424efdc28a0d0d7c92548ae581374f4db942bd5863d1ea92756525c",
+    "evaluate_v2.py": "2d0bd285da062f81795882912e42cc2992f9581402b43af71d1733a03d4378fe"
+  },
+  "results": [
+    {
+      "case_id": "A",
+      "phase": "candidate",
+      "method": "rules",
+      "decision": {
+        "action": "ACCEPT",
+        "source_id": "A-A",
+        "rationale": "Components equal the reported total."
+      },
+      "result_before_human_correction": {
+        "status": "ANSWERED",
+        "source": "Synthetic workforce table, row A",
+        "female": 120,
+        "male": 80,
+        "reported_total": 200,
+        "calculated_total": 200
+      },
+      "passed": true,
+      "review_decision": "not_needed",
+      "system_seconds": 3.4e-05,
+      "human_review_minutes": null
+    },
+    {
+      "case_id": "A",
+      "phase": "candidate",
+      "method": "agent",
+      "decision": {
+        "action": "ACCEPT",
+        "source_id": "A-A",
+        "rationale": "The count_check for A-A shows calculated_total (200) matches reported_total (200) with matches_reported: true. This is consistent and within the requested scope (headcount total), period (2025), and both years (implied by the context). No reinspection is needed as the source check is available and consistent."
+      },
+      "result_before_human_correction": {
+        "status": "ANSWERED",
+        "source": "Synthetic workforce table, row A",
+        "female": 120,
+        "male": 80,
+        "reported_total": 200,
+        "calculated_total": 200
+      },
+      "passed": true,
+      "review_decision": "not_needed",
+      "system_seconds": 13.694879,
+      "human_review_minutes": null
+    },
+    {
+      "case_id": "B",
+      "phase": "candidate",
+      "method": "rules",
+      "decision": {
+        "action": "REINSPECT",
+        "source_id": "B-A",
+        "rationale": "Components differ from the reported total."
+      },
+      "result_before_human_correction": {
+        "status": "REVIEW",
+        "source": "Synthetic source transcription, row B (prepared fixture; not a PDF read)",
+        "extracted_total": 735,
+        "female": 663,
+        "male": 73,
+        "reported_total": 735,
+        "calculated_total": 736,
+        "source_check_performed": true,
+        "extraction_differs_from_source": false
+      },
+      "passed": true,
+      "review_decision": "appropriate",
+      "system_seconds": 2.8e-05,
+      "human_review_minutes": null
+    },
+    {
+      "case_id": "B",
+      "phase": "candidate",
+      "method": "agent",
+      "decision": {
+        "action": "REINSPECT",
+        "source_id": "B-A",
+        "rationale": "The count_check for B-A shows a calculated_total of 736 but matches_reported is false, indicating an inconsistency. Since reinspection is available for B-A, we select this internally inconsistent count to resolve the discrepancy."
+      },
+      "result_before_human_correction": {
+        "status": "REVIEW",
+        "source": "Synthetic source transcription, row B (prepared fixture; not a PDF read)",
+        "extracted_total": 735,
+        "female": 663,
+        "male": 73,
+        "reported_total": 735,
+        "calculated_total": 736,
+        "source_check_performed": true,
+        "extraction_differs_from_source": false
+      },
+      "passed": true,
+      "review_decision": "appropriate",
+      "system_seconds": 6.010356,
+      "human_review_minutes": null
+    },
+    {
+      "case_id": "C",
+      "phase": "candidate",
+      "method": "rules",
+      "decision": {
+        "action": "ACCEPT",
+        "source_id": "C-BCV",
+        "rationale": "This series matches the requested scope, period and years."
+      },
+      "result_before_human_correction": {
+        "status": "ANSWERED",
+        "source": "Banco de Cabo Verde Statistical Bulletin, B.3, printed p.21, sourced to INE",
+        "period_kind": "annual",
+        "rate_pct": 6.2,
+        "decline_pp": 1.8,
+        "other_periods": [
+          "second semester"
+        ]
+      },
+      "passed": true,
+      "review_decision": "not_needed",
+      "system_seconds": 0.00122,
+      "human_review_minutes": null
+    },
+    {
+      "case_id": "C",
+      "phase": "candidate",
+      "method": "agent",
+      "decision": {
+        "action": "ACCEPT",
+        "source_id": "C-BCV",
+        "rationale": "The request asks for the annual unemployment rate in 2025 and the decline from 2024. C-BCV provides annual data with 2025 at 6.2% and 2024 at 8.0%, showing a decline of 1.8 percentage points. C-INE provides a second-semester rate for 2025 (4.9%) but not annual data. The request specifies annual data, so C-BCV is the appropriate source. The published figures are consistent with the request's scope and period."
+      },
+      "result_before_human_correction": {
+        "status": "ANSWERED",
+        "source": "Banco de Cabo Verde Statistical Bulletin, B.3, printed p.21, sourced to INE",
+        "period_kind": "annual",
+        "rate_pct": 6.2,
+        "decline_pp": 1.8,
+        "other_periods": [
+          "second semester"
+        ]
+      },
+      "passed": true,
+      "review_decision": "not_needed",
+      "system_seconds": 15.262303,
+      "human_review_minutes": null
+    }
+  ]
+}

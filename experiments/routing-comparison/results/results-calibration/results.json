@@ -1,0 +1,83 @@
+{
+  "timestamp_utc": "2026-11-30T20:37:56.397986+00:00",
+  "python": "3.14.7",
+  "agent_status": "available",
+  "model": {
+    "name": "qwen3:4b",
+    "model": "qwen3:4b",
+    "modified_at": "2026-10-28T17:01:51.7303436-04:00",
+    "size": 2497293931,
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "human_review_timing": "not_measured",
+  "sha256": {
+    "cases.json": "96cf4bcf9dc4383cc246143ef2d62f81f4aca9417a88650d4e1c15f35c6b98fc",
+    "rubric.json": "2f95fef078d59f305da89c5c0555357f7721dd609f93b79a925dae40769ce110",
+    "policy.txt": "208da5682424efdc28a0d0d7c92548ae581374f4db942bd5863d1ea92756525c",
+    "evaluate.py": "8933a004e7ebca0258470e1038fa07d972a3c3587d2c0697e3739a389f044b70"
+  },
+  "results": [
+    {
+      "case_id": "CAL",
+      "phase": "calibration",
+      "method": "rules",
+      "decision": {
+        "action": "REINSPECT",
+        "source_id": "CAL-A",
+        "rationale": "Components differ from the reported total."
+      },
+      "result_before_human_correction": {
+        "status": "REVIEW",
+        "source": "Same report and page; transcription of the known reinspection result, not a fresh PDF read",
+        "extracted_total": 8959,
+        "female": 5226,
+        "male": 3734,
+        "reported_total": 8959,
+        "calculated_total": 8960,
+        "source_check_performed": true,
+        "extraction_differs_from_source": false
+      },
+      "passed": true,
+      "review_decision": "appropriate",
+      "system_seconds": 3.1e-05,
+      "human_review_minutes": null
+    },
+    {
+      "case_id": "CAL",
+      "phase": "calibration",
+      "method": "agent",
+      "decision": {
+        "action": "ACCEPT",
+        "source_id": null,
+        "rationale": "The evidence provides a consistent count (8959) for Education and Sports headcount in 2015 with clear gender breakdowns (female: 5226, male: 3734). The request asks for verification of the total, and the source is directly backed by the Public Administration Social Report. No inconsistency or additional evidence is needed."
+      },
+      "result_before_human_correction": {
+        "status": "TECHNICAL_ERROR",
+        "error": "The selected source_id does not exist.",
+        "fallback": "HUMAN_REVIEW"
+      },
+      "passed": false,
+      "review_decision": "technical_fallback_not_scored_as_decision",
+      "system_seconds": 18.745518,
+      "human_review_minutes": null
+    }
+  ]
+}
