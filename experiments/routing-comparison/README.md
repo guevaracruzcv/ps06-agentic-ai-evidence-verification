@@ -2,6 +2,10 @@
 
 This pilot extends the [original PS06 submission](https://github.com/guevaracruzcv/ps06-agentic-ai-evidence-verification/commit/3a15104ea129438edfc3c2346044c6a94f033aa9). It asks whether a local AI agent improves decisions about accepting or rechecking evidence for public administration in Cabo Verde.
 
+## Demo video
+
+[Watch the four-minute PS06 follow-up demo](https://1drv.ms/v/c/a6a91cb71160b1a9/IQBCdG4qMnthTYk4ze_AzmKZAUhtGikvDtjGvQvFAIB8cOU?e=wTA2aO). It shows what changed in the code, how Python flagged the calibration mismatch, and how the agent compared with Python rules on the three test cases.
+
 ## Method
 
 The v2 comparison gave deterministic Python rules and a local Qwen3:4b agent the same requests, prepared excerpts and arithmetic checks. Both used the same Python code to apply their decisions. A fixed rubric scored the action, source and result before human correction. The known calibration case was excluded from the three-case comparison.
